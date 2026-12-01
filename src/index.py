@@ -23,9 +23,8 @@ def get_data(JOURNAL_URL, PUB_URL):
     combined_DF = pd.merge(journalDF,pub_DF, on="Publisher")
     pub_builder = []
     for i,r in pub_DF.iterrows():
-        if r["pubUrl"] == str:
-    	    pub_builder.append("**"+r["Publisher"] + "** [:link:](" + r["pubUrl"]+")")
-    	    
+        if type(r["pubUrl"]) == str:
+    	    pub_builder.append("**"+r["Publisher"] + "** [:link:](" + r["pubUrl"]+")")  
         else:
             pub_builder.append("**"+r["Publisher"] + "**")
     pub_DF["Publisher Description"] = pub_builder
